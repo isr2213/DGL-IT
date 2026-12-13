@@ -145,7 +145,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
 
         {/* Full-Width 4-Column Proof Strip Along Hero Bottom (Centered on Mobile) */}
-        <div className="mt-12 sm:mt-14 pt-8 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 text-center lg:text-left">
+        <div className="mt-12 sm:mt-14 pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 text-center lg:text-left">
           <div>
             <p className="font-mono-tabular text-2xl sm:text-3xl font-extrabold text-[#F58B1E]">
               8+ {lang === 'bn' ? 'বছর' : 'Years'}
@@ -174,14 +174,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               {lang === 'bn'
                 ? 'সফল ব্র্যান্ড ক্যাম্পেইন ও প্রজেক্ট ডেলিভারি'
                 : 'Brand campaigns & digital launches delivered'}
-            </p>
-          </div>
-          <div className="min-w-0">
-            <p className="font-mono-tabular text-sm sm:text-xl lg:text-2xl font-extrabold text-white break-words">
-              {COMPANY_INFO.website}
-            </p>
-            <p className="text-xs sm:text-sm text-neutral-400 mt-1">
-              Jatrabari, Dhaka-1362 · Hotline {COMPANY_INFO.phoneDisplay}
             </p>
           </div>
         </div>
