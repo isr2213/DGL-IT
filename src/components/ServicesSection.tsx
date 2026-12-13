@@ -122,7 +122,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
           </div>
         )}
 
-        {/* Featured Submenu Banner: Offers -> 12.12 Offer */}
+        {/* Featured Submenu Banner: Offers -> 12.12 Offer (Standalone /services page only) */}
+        {isStandalonePage && (
         <div className="mb-12 rounded-xl overflow-hidden border border-[#F58B1E]/40 bg-[#111114]/95 grid grid-cols-1 lg:grid-cols-12 items-stretch">
           <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between text-center lg:text-left">
             <div>
@@ -185,6 +186,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
             />
           </div>
         </div>
+        )}
 
         {/* Section Header + Category Filter Controls */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 text-center lg:text-left">
