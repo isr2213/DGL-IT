@@ -11,6 +11,7 @@ import { ServicesSection } from './components/ServicesSection';
 import { ServiceDetailPage } from './components/ServiceDetailPage';
 import { OffersPage } from './components/OffersPage';
 import { Offer1212Page } from './components/Offer1212Page';
+import { VictoryMonthOfferPage } from './components/VictoryMonthOfferPage';
 import { ExperienceSection } from './components/ExperienceSection';
 import { ClientsSection } from './components/ClientsSection';
 import { WebProjectsPage } from './components/WebProjectsPage';
@@ -34,7 +35,7 @@ import {
   SERVICES,
   VIDEO_PRODUCTION_CLIENTS,
 } from './data/agencyData';
-import { OFFER_12_12_DATA } from './data/offerData';
+import { OFFER_12_12_DATA, OFFER_VICTORY_DATA } from './data/offerData';
 
 const DEFAULT_SEO = {
   title: 'Digital Grower Ltd (DGL IT) – 360° Digital Marketing & Web Agency',
@@ -65,6 +66,13 @@ function parseRouteFromPath(pathname: string): PageRoute {
     clean === '/offers/12-12-offer'
   ) {
     return { type: 'offer' };
+  }
+  if (
+    clean === '/services/offers/victory-month-offer' ||
+    clean === '/services/victory-month-offer' ||
+    clean === '/offers/victory-month-offer'
+  ) {
+    return { type: 'victoryOffer' };
   }
   if (clean === '/clients' || clean === '/our-client' || clean === '/our-clients') {
     return { type: 'clients' };
@@ -246,6 +254,31 @@ export default function App() {
           telephone: '+8801989373683',
         },
         url: `https://${COMPANY_INFO.website}/services/offers/12-12-offer`,
+      });
+      document.head.appendChild(ldScript);
+    } else if (route.type === 'victoryOffer') {
+      seoTitle = OFFER_VICTORY_DATA.seoTitle;
+      seoDesc = OFFER_VICTORY_DATA.seoDescription;
+      canonicalPath = '/services/offers/victory-month-offer';
+
+      const ldScript = document.createElement('script');
+      ldScript.id = 'route-page-jsonld';
+      ldScript.type = 'application/ld+json';
+      ldScript.text = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Offer',
+        name: OFFER_VICTORY_DATA.titleEn,
+        description: OFFER_VICTORY_DATA.seoDescription,
+        price: '7500',
+        priceCurrency: 'BDT',
+        priceValidUntil: '2026-12-31',
+        seller: {
+          '@type': 'ProfessionalService',
+          name: COMPANY_INFO.name,
+          alternateName: COMPANY_INFO.shortName,
+          telephone: '+8801989373683',
+        },
+        url: `https://${COMPANY_INFO.website}/services/offers/victory-month-offer`,
       });
       document.head.appendChild(ldScript);
     } else if (activeService) {
@@ -449,6 +482,9 @@ export default function App() {
             onBackHome={() => navigateTo('/')}
             onBackServices={() => navigateTo('/services')}
             onOpenOffer1212={() => navigateTo('/services/offers/12-12-offer')}
+            onOpenVictoryOffer={() =>
+              navigateTo('/services/offers/victory-month-offer')
+            }
             onGetConsultant={() =>
               handleSelectServiceForQuote('web-design-development')
             }
@@ -457,6 +493,19 @@ export default function App() {
 
         {route.type === 'offer' && (
           <Offer1212Page
+            lang={lang}
+            onChangeLang={setLang}
+            onBackHome={() => navigateTo('/')}
+            onBackServices={() => navigateTo('/services')}
+            onBackOffers={() => navigateTo('/services/offers')}
+            onGetConsultant={() =>
+              handleSelectServiceForQuote('web-design-development')
+            }
+          />
+        )}
+
+        {route.type === 'victoryOffer' && (
+          <VictoryMonthOfferPage
             lang={lang}
             onChangeLang={setLang}
             onBackHome={() => navigateTo('/')}

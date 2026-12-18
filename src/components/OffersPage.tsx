@@ -8,7 +8,7 @@ import {
   Tag,
 } from 'lucide-react';
 import { COMPANY_INFO, Language } from '../data/agencyData';
-import { OFFER_12_12_DATA } from '../data/offerData';
+import { OFFER_12_12_DATA, OFFER_VICTORY_DATA } from '../data/offerData';
 
 interface OffersPageProps {
   lang: Language;
@@ -16,6 +16,7 @@ interface OffersPageProps {
   onBackHome: () => void;
   onBackServices: () => void;
   onOpenOffer1212: () => void;
+  onOpenVictoryOffer: () => void;
   onGetConsultant: () => void;
 }
 
@@ -25,6 +26,7 @@ export const OffersPage: React.FC<OffersPageProps> = ({
   onBackHome,
   onBackServices,
   onOpenOffer1212,
+  onOpenVictoryOffer,
   onGetConsultant,
 }) => {
   useEffect(() => {
@@ -144,7 +146,7 @@ export const OffersPage: React.FC<OffersPageProps> = ({
       </section>
 
       {/* Offers Blog Feed */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 space-y-10">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 space-y-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-5 text-center sm:text-left">
           <div>
             <p className="text-xs sm:text-sm font-semibold text-[#F58B1E] mb-1">
@@ -155,21 +157,190 @@ export const OffersPage: React.FC<OffersPageProps> = ({
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-neutral-400 font-mono-tabular">
-            {lang === 'bn' ? 'মোট প্রকাশিত অফার: ০১' : '1 Active Offer Article'}
+            {lang === 'bn' ? 'মোট প্রকাশিত অফার: ০২' : '2 Active Offer Articles'}
           </p>
         </div>
 
-        {/* Blog Article Card Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Article 01: 12.12 Offer */}
-          <article className="lg:col-span-8 rounded-xl overflow-hidden bg-[#111114] border border-[#F58B1E]/40 hover:border-[#F58B1E] transition-colors flex flex-col">
+        {/* 2-Column Blog Article Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+          {/* Article 01 (Latest): Victory Month Offer (7,500 BDT) */}
+          <article className="rounded-xl overflow-hidden bg-[#111114] border border-[#F58B1E]/45 hover:border-[#F58B1E] transition-colors flex flex-col">
+            <a
+              href="/services/offers/victory-month-offer"
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenVictoryOffer();
+              }}
+              className="block relative h-[300px] sm:h-[340px] w-full overflow-hidden bg-[#0D0D10] border-b border-white/10 group"
+            >
+              {/* Soft Blurred Fill Behind Uncropped Square Poster */}
+              <img
+                src={OFFER_VICTORY_DATA.image}
+                alt=""
+                aria-hidden="true"
+                referrerPolicy="no-referrer"
+                className="absolute inset-0 w-full h-full object-cover opacity-25 blur-md scale-110"
+              />
+              <img
+                src={OFFER_VICTORY_DATA.image}
+                alt="বিজয়ের মাসে বিজয় হোক সকলের - ৭৫০০ টাকায় ডায়নামিক কাস্টম কোডেড ওয়েবসাইট"
+                referrerPolicy="no-referrer"
+                className="relative z-10 w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+              />
+              <div className="relative z-20 hidden" />
+              <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/90 via-black/45 to-transparent px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+                <span className="font-mono-tabular text-xs font-bold text-[#F58B1E]">
+                  OFFER POST 01 · VALID TILL 31 DEC 2026
+                </span>
+                <span className="font-mono-tabular text-xs sm:text-sm font-bold text-white">
+                  <span className="line-through text-neutral-400 mr-2">
+                    {OFFER_VICTORY_DATA.regularPriceBdt}
+                  </span>
+                  <span className="text-[#F58B1E]">
+                    {OFFER_VICTORY_DATA.offerPriceBdt}
+                  </span>
+                </span>
+              </div>
+            </a>
+
+            <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between text-center sm:text-left">
+              <div>
+                {/* Editorial Metadata */}
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 text-xs text-neutral-400 font-medium mb-3">
+                  <span className="inline-flex items-center gap-1.5 text-[#F58B1E] font-semibold">
+                    <BookOpen className="w-3.5 h-3.5" />
+                    <span>
+                      {lang === 'bn'
+                        ? OFFER_VICTORY_DATA.badgeBn
+                        : OFFER_VICTORY_DATA.badgeEn}
+                    </span>
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span>
+                    {lang === 'bn'
+                      ? 'ডোমেইন ও হোস্টিং ফ্রি'
+                      : 'Free Domain & Hosting'}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span className="font-mono-tabular">
+                    {lang === 'bn' ? '৩১ ডিসেম্বর ২০২৬' : 'Till 31 Dec 2026'}
+                  </span>
+                </div>
+
+                <h3 className="text-xl sm:text-2xl font-extrabold text-white leading-tight mb-3">
+                  <a
+                    href="/services/offers/victory-month-offer"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onOpenVictoryOffer();
+                    }}
+                    className="hover:text-[#F58B1E] transition-colors"
+                  >
+                    {lang === 'bn' ? (
+                      <>
+                        বিজয়ের মাসের অফার:{' '}
+                        <span className="text-[#F58B1E]">
+                          ডায়নামিক কাস্টম কোডেড ওয়েবসাইট (৭,৫০০/-)
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        Victory Month Offer:{' '}
+                        <span className="text-[#F58B1E]">
+                          Dynamic Custom Coded Website (7,500 BDT)
+                        </span>
+                      </>
+                    )}
+                  </a>
+                </h3>
+
+                <p className="text-sm sm:text-base font-semibold text-neutral-100 mb-2">
+                  {lang === 'bn'
+                    ? OFFER_VICTORY_DATA.hookBn
+                    : OFFER_VICTORY_DATA.hookEn}
+                </p>
+
+                <p className="text-sm text-neutral-300 leading-relaxed mb-6">
+                  {lang === 'bn'
+                    ? OFFER_VICTORY_DATA.subHookBn
+                    : OFFER_VICTORY_DATA.subHookEn}
+                </p>
+
+                <div className="py-4 mb-6 border-y border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center sm:text-left">
+                  <div>
+                    <span className="block text-[11px] text-neutral-400">
+                      {lang === 'bn' ? 'অফার মূল্য' : 'Offer Price'}
+                    </span>
+                    <span className="font-mono-tabular text-base font-extrabold text-[#F58B1E]">
+                      {OFFER_VICTORY_DATA.offerPriceBdt}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block text-[11px] text-neutral-400">
+                      {lang === 'bn' ? 'ডোমেইন ও হোস্টিং' : 'Domain & Hosting'}
+                    </span>
+                    <span className="text-sm font-bold text-white">
+                      {lang === 'bn' ? 'একদম ফ্রি' : '100% Free'}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block text-[11px] text-neutral-400">
+                      {lang === 'bn' ? 'টেকনোলজি' : 'Stack'}
+                    </span>
+                    <span className="text-sm font-bold text-white">
+                      React · Express OOP
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block text-[11px] text-neutral-400">
+                      {lang === 'bn' ? 'সোর্স কোড' : 'Source Code'}
+                    </span>
+                    <span className="text-sm font-bold text-white">
+                      {lang === 'bn' ? 'ফুল ওনারশিপ' : 'Full Ownership'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center sm:justify-between gap-4">
+                <a
+                  href="/services/offers/victory-month-offer"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenVictoryOffer();
+                  }}
+                  className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] text-sm font-bold text-[#080809] bg-[#F58B1E] hover:bg-[#EA580C] hover:text-white rounded-lg transition-colors"
+                >
+                  <span>
+                    {lang === 'bn'
+                      ? 'বিজয়ের অফার বিস্তারিত পড়ুন'
+                      : 'Read Victory Offer Article'}
+                  </span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+
+                <button
+                  type="button"
+                  onClick={onGetConsultant}
+                  className="text-sm font-semibold text-neutral-300 hover:text-[#F58B1E] transition-colors cursor-pointer"
+                >
+                  {lang === 'bn'
+                    ? 'কনসালটেন্টের সাথে কথা বলুন →'
+                    : 'Book Consultant →'}
+                </button>
+              </div>
+            </div>
+          </article>
+
+          {/* Article 02: 12.12 Offer */}
+          <article className="rounded-xl overflow-hidden bg-[#111114] border border-white/15 hover:border-[#F58B1E] transition-colors flex flex-col">
             <a
               href="/services/offers/12-12-offer"
               onClick={(e) => {
                 e.preventDefault();
                 onOpenOffer1212();
               }}
-              className="block relative aspect-[16/9] w-full overflow-hidden bg-black border-b border-white/10 group"
+              className="block relative h-[300px] sm:h-[340px] w-full overflow-hidden bg-black border-b border-white/10 group"
             >
               <img
                 src={OFFER_12_12_DATA.image}
@@ -178,9 +349,9 @@ export const OffersPage: React.FC<OffersPageProps> = ({
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
-              <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-center justify-between gap-3">
+              <div className="absolute bottom-3 left-5 right-5 flex flex-wrap items-center justify-between gap-3">
                 <span className="font-mono-tabular text-xs font-bold text-[#F58B1E]">
-                  ARTICLE 01 · FEATURED CAMPAIGN
+                  OFFER POST 02 · FEATURED CAMPAIGN
                 </span>
                 <span className="font-mono-tabular text-xs sm:text-sm font-bold text-white">
                   <span className="line-through text-neutral-400 mr-2">
@@ -195,7 +366,7 @@ export const OffersPage: React.FC<OffersPageProps> = ({
 
             <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between text-center sm:text-left">
               <div>
-                {/* Editorial Metadata (Zero-pill format) */}
+                {/* Editorial Metadata */}
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 text-xs text-neutral-400 font-medium mb-3">
                   <span className="inline-flex items-center gap-1.5 text-[#F58B1E] font-semibold">
                     <BookOpen className="w-3.5 h-3.5" />
@@ -215,7 +386,7 @@ export const OffersPage: React.FC<OffersPageProps> = ({
                   </span>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight mb-3">
+                <h3 className="text-xl sm:text-2xl font-extrabold text-white leading-tight mb-3">
                   <a
                     href="/services/offers/12-12-offer"
                     onClick={(e) => {
@@ -288,7 +459,7 @@ export const OffersPage: React.FC<OffersPageProps> = ({
                     e.preventDefault();
                     onOpenOffer1212();
                   }}
-                  className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] text-sm font-bold text-[#080809] bg-[#F58B1E] hover:bg-[#EA580C] hover:text-white rounded-lg transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] text-sm font-bold text-white bg-white/10 hover:bg-[#F58B1E] hover:text-[#080809] rounded-lg transition-colors"
                 >
                   <span>
                     {lang === 'bn'
@@ -310,61 +481,44 @@ export const OffersPage: React.FC<OffersPageProps> = ({
               </div>
             </div>
           </article>
-
-          {/* Upcoming Offers Column (Extensible Blog Slot) */}
-          <aside className="lg:col-span-4 rounded-xl bg-[#111114] border border-white/10 p-6 sm:p-8 flex flex-col justify-between text-center sm:text-left">
-            <div>
-              <div className="flex items-center justify-center sm:justify-start gap-2 text-xs font-mono-tabular font-bold text-[#F58B1E] mb-3">
-                <Calendar className="w-4 h-4" />
-                <span>UPCOMING CAMPAIGNS</span>
-              </div>
-
-              <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">
-                {lang === 'bn'
-                  ? 'পরবর্তী অফারগুলো এখানে যুক্ত হবে'
-                  : 'More Offers Coming Soon'}
-              </h3>
-
-              <p className="text-sm text-neutral-300 leading-relaxed mb-6">
-                {lang === 'bn'
-                  ? 'Digital Grower Ltd (DGL IT) নিয়মিতভাবে মিডিয়া বায়িং, 360° ডিজিটাল মার্কেটিং, OVC/TVC ভিডিও প্রোডাকশন এবং ই-কমার্স গ্রোথের ওপর নতুন সিজনাল অফার প্রকাশ করে। প্রতিটি নতুন অফার এই ব্লগ সেকশনে আলাদা আর্টিকেল হিসেবে যুক্ত করা হবে।'
-                  : 'Digital Grower Ltd (DGL IT) regularly publishes seasonal bundles for Media Buying, 360° Digital Marketing, SEO, OVC/TVC Production, and E-Commerce Support. Every new promotion will be added right here in our Offers blog feed.'}
-              </p>
-
-              <div className="p-4 rounded-lg bg-black/50 border border-white/10 space-y-2 text-left">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#F58B1E]">
-                  <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                  <span>
-                    {lang === 'bn'
-                      ? 'কাস্টম বিজনেস অফার প্রয়োজন?'
-                      : 'Need a Custom Agency Bundle?'}
-                  </span>
-                </div>
-                <p className="text-xs text-neutral-400 leading-relaxed">
-                  {lang === 'bn'
-                    ? 'আপনার প্রতিষ্ঠানের বাজেট ও লক্ষ্য অনুযায়ী কাস্টম প্যাকেজ নিতে সরাসরি হোয়াটসঅ্যাপে যোগাযোগ করুন।'
-                    : 'Message our strategy team on WhatsApp for a tailored monthly marketing or development quote.'}
-                </p>
-              </div>
-            </div>
-
-            <div className="pt-6 mt-6 border-t border-white/10 flex flex-col gap-3">
-              <a
-                href={COMPANY_INFO.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold text-white bg-white/5 hover:bg-[#F58B1E] hover:text-[#080809] border border-white/15 rounded-lg transition-colors"
-              >
-                <span>
-                  {lang === 'bn'
-                    ? 'হোয়াটসঅ্যাপে অফার সম্পর্কে জানুন'
-                    : 'Ask About Upcoming Offers'}
-                </span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
-          </aside>
         </div>
+
+        {/* Upcoming Offers Strip (Extensible Blog Slot) */}
+        <aside className="rounded-xl bg-[#111114] border border-white/10 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 text-center lg:text-left">
+          <div className="max-w-3xl space-y-2">
+            <div className="inline-flex items-center justify-center lg:justify-start gap-2 text-xs font-mono-tabular font-bold text-[#F58B1E]">
+              <Calendar className="w-4 h-4" />
+              <span>UPCOMING CAMPAIGNS &amp; CUSTOM BUNDLES</span>
+            </div>
+
+            <h3 className="text-xl sm:text-2xl font-bold text-white">
+              {lang === 'bn'
+                ? 'ভবিষ্যতে আরও নতুন অফার এখানে যুক্ত হবে'
+                : 'More Seasonal Offers Coming Soon'}
+            </h3>
+
+            <p className="text-sm text-neutral-300 leading-relaxed">
+              {lang === 'bn'
+                ? 'Digital Grower Ltd (DGL IT) নিয়মিতভাবে মিডিয়া বায়িং, 360° ডিজিটাল মার্কেটিং, OVC/TVC ভিডিও প্রোডাকশন এবং ই-কমার্স গ্রোথের ওপর নতুন সিজনাল অফার প্রকাশ করে। কাস্টম প্যাকেজ নিতে সরাসরি হোয়াটসঅ্যাপে যোগাযোগ করুন।'
+                : 'Digital Grower Ltd (DGL IT) regularly publishes seasonal bundles for Media Buying, 360° Digital Marketing, SEO, OVC/TVC Production, and E-Commerce Support. Need a custom business bundle right now?'}
+            </p>
+          </div>
+
+          <a
+            href={COMPANY_INFO.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] text-sm font-bold text-[#080809] bg-[#F58B1E] hover:bg-[#EA580C] hover:text-white rounded-lg transition-colors whitespace-nowrap shrink-0"
+          >
+            <Sparkles className="w-4 h-4" />
+            <span>
+              {lang === 'bn'
+                ? 'হোয়াটসঅ্যাপে কাস্টম অফার নিন'
+                : 'Ask About Custom Offers'}
+            </span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
+        </aside>
       </section>
     </div>
   );

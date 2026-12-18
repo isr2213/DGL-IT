@@ -8,6 +8,7 @@ export type PageRoute =
   | { type: 'services' }
   | { type: 'offers' }
   | { type: 'offer' }
+  | { type: 'victoryOffer' }
   | { type: 'service'; slug: string }
   | { type: 'clients' }
   | { type: 'webProjects' }
@@ -77,7 +78,8 @@ export const Navbar: React.FC<NavbarProps> = ({
         route.type === 'services' ||
         route.type === 'service' ||
         route.type === 'offers' ||
-        route.type === 'offer'
+        route.type === 'offer' ||
+        route.type === 'victoryOffer'
       );
     }
     if (key === 'clients') {
@@ -190,7 +192,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                             handleNav('/services/offers');
                           }}
                           className={`flex items-center justify-between gap-3 px-3.5 py-3 rounded-lg transition-colors mb-1.5 group ${
-                            route.type === 'offers' || route.type === 'offer'
+                            route.type === 'offers' ||
+                            route.type === 'offer' ||
+                            route.type === 'victoryOffer'
                               ? 'bg-[#F58B1E] text-[#080809]'
                               : 'bg-[#F58B1E]/15 hover:bg-[#F58B1E] text-white hover:text-[#080809]'
                           }`}
@@ -201,7 +205,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                             </span>
                             <span
                               className={`block text-xs ${
-                                route.type === 'offers' || route.type === 'offer'
+                                route.type === 'offers' ||
+                                route.type === 'offer' ||
+                                route.type === 'victoryOffer'
                                   ? 'text-[#080809]/90'
                                   : 'text-[#F58B1E] group-hover:text-[#080809]/90'
                               }`}

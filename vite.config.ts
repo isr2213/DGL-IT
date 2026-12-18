@@ -11,7 +11,7 @@ import {
   SERVICES,
   VIDEO_PRODUCTION_CLIENTS,
 } from './src/data/agencyData.ts';
-import {OFFER_12_12_DATA} from './src/data/offerData.ts';
+import {OFFER_12_12_DATA, OFFER_VICTORY_DATA} from './src/data/offerData.ts';
 
 interface StaticRouteMeta {
   path: string;
@@ -91,6 +91,12 @@ function buildAllStaticRoutes(): StaticRouteMeta[] {
     canonicalPath: '/services/offers/12-12-offer',
   };
 
+  const offerVictoryMeta = {
+    title: OFFER_VICTORY_DATA.seoTitle,
+    description: OFFER_VICTORY_DATA.seoDescription,
+    canonicalPath: '/services/offers/victory-month-offer',
+  };
+
   const clientsMeta = {
     title: 'Our Clients & Case Studies | Digital Grower Ltd (DGL IT)',
     description:
@@ -154,6 +160,9 @@ function buildAllStaticRoutes(): StaticRouteMeta[] {
     {path: '/services/offers/12-12-offer', ...offer1212Meta},
     {path: '/services/12-12-offer', ...offer1212Meta},
     {path: '/offers/12-12-offer', ...offer1212Meta},
+    {path: '/services/offers/victory-month-offer', ...offerVictoryMeta},
+    {path: '/services/victory-month-offer', ...offerVictoryMeta},
+    {path: '/offers/victory-month-offer', ...offerVictoryMeta},
     {path: '/clients', ...clientsMeta},
     {path: '/our-client', ...clientsMeta},
     {path: '/our-clients', ...clientsMeta},
