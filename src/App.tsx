@@ -43,7 +43,12 @@ const DEFAULT_SEO = {
 };
 
 function parseRouteFromPath(pathname: string): PageRoute {
-  const clean = pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  const clean =
+    pathname
+      .toLowerCase()
+      .replace(/\/index\.html$/, '')
+      .replace(/\.html$/, '')
+      .replace(/\/+$/, '') || '/';
 
   if (clean === '/' || clean === '/homepage' || clean === '/home') {
     return { type: 'home' };
